@@ -1,7 +1,7 @@
 name = "Thulecite++"
 description = "Extends the Thulecite Medallion to show the Hamlet Aporkalypse cycle outside the ruins."
-author = "Oskar Meyer, Isak Vesterlund"
-version = "0.0.4"
+author = "Oskar Meyer, Isak Vesterlund, David Hallberg"
+version = "0.0.6"
 
 forumthread = ""
 
