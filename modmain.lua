@@ -1,6 +1,15 @@
 modimport("scripts/aporkalypse_quotes.lua")
 modimport("scripts/states.lua")
 
+Assets = 
+{
+    Asset("IMAGE", "images/porkland/Thulecite_Medallion_Porkland_1.tex"),
+    Asset("ATLAS", "images/porkland/Thulecite_Medallion_Porkland_1.xml"),
+    Asset("IMAGE", "images/porkland/Thulecite_Medallion_Porkland_2.tex"),
+    Asset("ATLAS", "images/porkland/Thulecite_Medallion_Porkland_2.xml"),
+    Asset("IMAGE", "images/porkland/Thulecite_Medallion_Porkland_3.tex"),
+    Asset("ATLAS", "images/porkland/Thulecite_Medallion_Porkland_3.xml"),
+}
 
 local function GetWorldType()
     if GLOBAL.SaveGameIndex ~= nil then
@@ -9,7 +18,7 @@ local function GetWorldType()
     return nil
 end    
 
-local function GetSatusPorklandOverride(inst)
+local function GetStatusPorklandOverride(inst)
     local aporkalypse_component = GLOBAL.GetAporkalypse()
     local clock = GLOBAL.GetClock()	
     local days_left = (math.ceil((aporkalypse_component:GetBeginDate() - clock:GetTotalTime()) / GLOBAL.TUNING.TOTAL_DAY_TIME))
@@ -34,6 +43,7 @@ local function ApplyModState(inst, states, get_status)
     local state = states[state_name]
     if state then
         inst.AnimState:PlayAnimation(state.ANIMATION)
+        inst.components.inventoryitem.atlasname = state.ATLAS
         inst.components.inventoryitem:ChangeImageName(state.IMAGE_NAME)
     end
 end
@@ -44,14 +54,23 @@ local WORLD_OVERRIDES =
     porkland = 
     {
         STATES = PORKLAND_STATES,
-        GETSTATUSFN = GetSatusPorklandOverride,
+        GETSTATUSFN = GetStatusPorklandOverride,
     },
+
+    shipwrecked = 
+    {
+        STATES = SHIPWRECKED_STATES,
+        GETSTATUSFN = GetStatusShipwreckedOverride,
+    }
+
 }
 
 AddPrefabPostInit("nightmare_timepiece", function(inst)
     local current_mode = GetWorldType()
     local override = WORLD_OVERRIDES[current_mode]
-    if override == nil then return end
+    if override == nil then 
+        return 
+    end
     inst.components.inspectable.getstatus = override.GETSTATUSFN
     ApplyModState(inst, override.STATES, override.GETSTATUSFN)
     inst:DoPeriodicTask(15, function() ApplyModState(inst, override.STATES, override.GETSTATUSFN) end)
