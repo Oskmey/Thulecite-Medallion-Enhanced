@@ -3,21 +3,25 @@ PORKLAND_STATES =
     APORKALYPSE_FAR =
     {
         ANIMATION = "idle_1",
-        IMAGE_NAME = "nightmare_timepiece",
+        ATLAS = "images/porkland/Thulecite_Medallion_Porkland_1.xml",
+        IMAGE_NAME = "Thulecite_Medallion_Porkland_1",
     },
     APORKALYPSE_NEAR =
     {
         ANIMATION = "idle_3",
-        IMAGE_NAME = "nightmare_timepiece_nightmare",
+        ATLAS = "images/porkland/Thulecite_Medallion_Porkland_2.xml",
+        IMAGE_NAME = "Thulecite_Medallion_Porkland_2",
     },
     APORKALYPSE_ACTIVE =
     {
         ANIMATION = "idle_3",
-        IMAGE_NAME = "nightmare_timepiece_nightmare",
+        ATLAS = "images/porkland/Thulecite_Medallion_Porkland_3.xml",
+        IMAGE_NAME = "Thulecite_Medallion_Porkland_3",
     },
     APORKALYPSE_FIESTA =
     {
-        ANIMATION = "idle_1",
-        IMAGE_NAME = "nightmare_timepiece",
+        ANIMATION = "idle_2",
+        ATLAS = "images/porkland/Thulecite_Medallion_Porkland_3.xml",
+        IMAGE_NAME = "Thulecite_Medallion_Porkland_3",
     },
 }
