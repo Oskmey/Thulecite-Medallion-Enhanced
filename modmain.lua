@@ -18,7 +18,7 @@ local function GetWorldType()
     return nil
 end    
 
-local function GetStatusPorklandOverride(inst)
+local function GetSatusPorklandOverride(inst)
     local aporkalypse_component = GLOBAL.GetAporkalypse()
     local clock = GLOBAL.GetClock()	
     local days_left = (math.ceil((aporkalypse_component:GetBeginDate() - clock:GetTotalTime()) / GLOBAL.TUNING.TOTAL_DAY_TIME))
@@ -54,23 +54,18 @@ local WORLD_OVERRIDES =
     porkland = 
     {
         STATES = PORKLAND_STATES,
-        GETSTATUSFN = GetStatusPorklandOverride,
+        GETSTATUSFN = GetSatusPorklandOverride,
     },
-
-    shipwrecked = 
-    {
-        STATES = SHIPWRECKED_STATES,
-        GETSTATUSFN = GetStatusShipwreckedOverride,
-    }
-
 }
 
 AddPrefabPostInit("nightmare_timepiece", function(inst)
     local current_mode = GetWorldType()
     local override = WORLD_OVERRIDES[current_mode]
     if override == nil then 
+        print("NORMAL WORLD")
         return 
     end
+    print("NON_NORMAL WORLD")
     inst.components.inspectable.getstatus = override.GETSTATUSFN
     ApplyModState(inst, override.STATES, override.GETSTATUSFN)
     inst:DoPeriodicTask(15, function() ApplyModState(inst, override.STATES, override.GETSTATUSFN) end)
